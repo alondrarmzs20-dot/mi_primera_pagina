@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yo Digital</title>
+
+<style>
+:root {
+    --bg-overlay: rgba(0,0,0,0.6);
+    --text-color: white;
+    --card-bg: rgba(255,255,255,0.1);
+    --card-border: rgba(255,255,255,0.2);
+}
+
+/* MODO CLARO AUTOMÁTICO */
+@media (prefers-color-scheme: light) {
+    :root {
+        --bg-overlay: rgba(255,255,255,0.6);
+        --text-color: black;
+        --card-bg: rgba(255,255,255,0.7);
+        --card-border: rgba(0,0,0,0.1);
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: url('fondo.jpg') no-repeat center/cover;
+}
+
+.overlay {
+    background: var(--bg-overlay);
+    min-height: 100vh;
+    padding: 20px;
+    backdrop-filter: blur(6px);
+}
+
+h1 {
+    text-align: center;
+    color: var(--text-color);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: 20px;
+}
+
+.perfil {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--text-color);
+}
+
+.perfil img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card a {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(45deg, #007BFF, #00c6ff);
+}
+
+/* RESPONSIVE */
+@media (min-width: 600px) {
+    .contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .contenedor {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+</style>
+</head>
+
+<body> <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnfeara2ky4mDbpkeciGXmi2yf5gGA9JYFvw&s">
+
+<div class="overlay">
+
+    <h1>Yo Digital</h1>
+
+    <div class="perfil">
+        <img src="https://www.shutterstock.com/image-vector/cute-cartoon-dog-big-smile-600nw-2596521433.jpg" alt="Mi foto">
+    </div>
+
+    <div class="contenedor">
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/2023-11-16_Gala_de_los_Latin_Grammy%2C_20_%28Maluma%29.jpg">
+            <a href="malumafinal.html">maluma</a>
+        </div>
+
+        <div class="card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLCVNEx1KZpr_oyMe5m_MaIV6T22pOjJEi3Q&s">
+            <a href="Platillo.html">chilaquiles</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/M/MV5BNDE4NzgzODA3M15BMl5BanBnXkFtZTcwNzc3NTgwMw@@._V1_.jpg">
+            <a href="pelicula.html">Black beauty 1994</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.aon.es/personales/seguro-perro-gato/wp-content/uploads/sites/2/2021/04/bichon-maltes.jpg">
+            <a href="animal.html">animal</a>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SONIDOS -->
+<audio id="hoverSound" src="hover.mp3"></audio>
+<audio id="clickSound" src="click.mp3"></audio>
+
+<script>
+// Seleccionar elementos
+const cards = document.querySelectorAll('.card');
+const botones = document.querySelectorAll('.card a');
+
+const hoverSound = document.getElementById('hoverSound');
+const clickSound = document.getElementById('clickSound');
+
+// CONFIGURACIÓN DE VOLUMEN (ajústalo aquí)
+hoverSound.volume = 0.2;
+clickSound.volume = 0.3;
+
+// SONIDO HOVER
+cards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+        hoverSound.currentTime = 0;
+        hoverSound.play();
+    });
+});
+
+// SONIDO CLICK
+botones.forEach(btn => {
+    btn.addEventListener('click', () => {
+        clickSound.currentTime = 0;
+        clickSound.play();
+    });
+});
+</script>
+
+</body>
+</html>
